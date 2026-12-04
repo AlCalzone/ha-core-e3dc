@@ -99,18 +99,17 @@ Merged in core and docs:
 - [x] Remaining station sensors: battery limits, failsafe timeouts, inverter mode, SG Ready. home-assistant/core#190878. Docs: home-assistant/home-assistant.io#50276.
 - [x] Raise the declared tier to Silver: home-assistant/core#190972.
 - [x] Get the four docs pull requests merged.
+- [x] Power meter and inverter devices with their sensors: home-assistant/core#191296 and home-assistant/home-assistant.io#50340, merged on 2026-11-27. Each device is named after its slot, e.g. **Inverter 1** and **Power meter 2**.
+- [x] Move the part discovery from `sensor.py` into the coordinator. `_async_update_data` builds `coordinator.parts` once per poll. This landed with home-assistant/core#191296.
 
 Still to do:
 
-- [ ] Power meter and inverter devices with their sensors: home-assistant/core#191296 and home-assistant/home-assistant.io#50340, both drafts. Tested on the real power station. Each device is named after its slot, e.g. **Inverter 1** and **Power meter 2**. What's left:
-  - [ ] Get home-assistant/core#191296 and home-assistant/home-assistant.io#50340 merged.
-  - [ ] Move the part discovery from `sensor.py` into the coordinator. It should keep the present slots per kind once per poll. `E3dcPartSensor.available` then becomes a set lookup, and stale device removal gets a place to live. Plugwise does it this way.
-  - [ ] Check the grid meter in one place. `_grid_meter` and the `exists_fn` of the grid phase sensors ignore `is_installed`, but `_installed_meters` checks it.
-  - [ ] Decide whether inverter slots that answer without an inverter should be polled less often. All 8 slots cost 3 Modbus requests per poll, against 1 for slot 0 alone. That probably needs a knob in e3dc-ess-modbus.
-- [ ] Remote control: setpoint holds, numbers and switches. Branches `e3dc-remote-control` on the core fork and `e3dc-remote-control-docs` on the docs fork, based on `dev` and `next`. No pull requests yet. Parked until there is time to test the writes on the real power station.
+- [ ] Check the grid meter in one place. `_grid_meter` in `sensor.py` and the `exists_fn` of the grid phase sensors ignore `is_installed`, but `_installed_meters` in `coordinator.py` checks it.
+- [ ] Decide whether inverter slots that answer without an inverter should be polled less often. All 8 slots cost 3 Modbus requests per poll, against 1 for slot 0 alone. That probably needs a knob in e3dc-ess-modbus.
+- [ ] Remote control: setpoint holds, numbers and switches. Branches `e3dc-remote-control` on the core fork and `e3dc-remote-control-docs` on the docs fork, from 2026-11-08. No pull requests yet. Parked until there is time to test the writes on the real power station. The core branch predates home-assistant/core#191296, which rewrote `coordinator.py`, `sensor.py` and `entity.py`. Expect conflicts when merging `dev` into it.
 - [ ] Wallbox devices with sensors and switches, added when the power station reports them. Comes after remote control, because both add to `switch.py`.
 - [ ] Stale device removal, on top of the power meter and inverter devices.
 - [ ] Dynamic devices. `dynamic-devices` is `todo` again, because two cases still need a reload:
   - An inverter slot that refuses or times out during setup. `E3dcPowerStation` only looks for inverters during setup. Add a way to look at the missing slots again to e3dc-ess-modbus, release it, and bump it in core in its own pull request. Then have the coordinator call it now and then.
   - A wallbox configured after setup. Handle it in the wallbox pull request.
-- [ ] Raise the declared tier to Gold once its rules are all met.
+- [ ] Raise the declared tier to Gold once its rules are all met. Besides `dynamic-devices` and `stale-devices`, these are still `todo`: `docs-examples`, `docs-known-limitations`, `icon-translations` and `repair-issues`.
