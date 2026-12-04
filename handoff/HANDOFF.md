@@ -31,8 +31,8 @@ New features are written in the core fork first. This repository keeps the notes
 ## Next
 
 1. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` (one commit) and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Before that test, merge `dev` into the core branch. home-assistant/core#191296 rewrote `coordinator.py`, `sensor.py` and `entity.py` after the branch was cut, so expect conflicts there.
-2. Wallbox devices with sensors and switches. They come after remote control because both add to `switch.py`. The wallbox pull request also handles a wallbox configured after setup, the last case for `dynamic-devices`.
-3. Gold tier. Besides `dynamic-devices`, `docs-examples`, `docs-known-limitations` and `repair-issues` are still `todo`. home-assistant/core#196750, a draft, covers `icon-translations`. home-assistant/home-assistant.io#51601 covers `docs-examples`.
+2. Wallbox switches for solar mode, charging allowed and one-phase charging. The wallbox devices with binary sensors are in home-assistant/core#196755, a draft, with docs in home-assistant/home-assistant.io#51652. That PR also handles a wallbox configured after setup, the last case for `dynamic-devices`.
+3. Gold tier. Besides `dynamic-devices`, which home-assistant/core#196755 covers, `docs-examples`, `docs-known-limitations` and `repair-issues` are still `todo`. home-assistant/core#196750, a draft, covers `icon-translations`. home-assistant/home-assistant.io#51601 covers `docs-examples`.
 
 ## Rules for this work
 
