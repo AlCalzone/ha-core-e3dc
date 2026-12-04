@@ -17,34 +17,25 @@ Merged in core, at the Silver tier with `e3dc-ess-modbus==0.2.0`:
 
 Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276 and #50340. The brands move is merged as home-assistant/brands#11393.
 
-No E3/DC pull requests or issues are open. `e3dc-ess-modbus` 0.2.0 is the latest library release.
+In the library, AlCalzone/e3dc-ess-modbus#1 is merged and released as 0.3.0. `inverters` now holds slot 0 and the slots that report a grid voltage. `async_find_inverters()` looks at the other slots again.
+
+Open:
+
+- home-assistant/core#196639, ready for review. It bumps `e3dc-ess-modbus` to 0.3.0, and the coordinator calls `async_find_inverters()` every 10 minutes. The rescan is part of the bump, because 0.3.0 alone would stop finding inverters connected after setup. Tested in a throwaway Home Assistant against the E3/DC One.
+- home-assistant/home-assistant.io#51627, a draft against `next`: the docs for that rescan.
+- home-assistant/home-assistant.io#51601, ready for review against `current`: the Energy dashboard example.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
-## Next: remote control
+## Next: stale device removal
 
-Setpoint holds, numbers and switches. The work is on these fork branches, both from 2026-11-08:
-
-- `e3dc-remote-control` on `AlCalzone/homeassistant-core`, one commit.
-- `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`.
-
-It's parked until the writes are tested on the real power station. Before that test, merge `dev` into the core branch. home-assistant/core#191296 rewrote `coordinator.py`, `sensor.py` and `entity.py` after the branch was cut, so expect conflicts there.
+Remove power meter and inverter devices that the power station no longer reports. It needs no writes to the power station, so it can be tested read-only.
 
 ## After that
 
-These go one after another:
-
-1. Wallbox devices with sensors and switches. They come after remote control because both add to `switch.py`.
-2. Stale device removal.
-3. Dynamic devices. Two cases still need a reload:
-   - An inverter slot that refuses or times out during setup. This needs a way in `e3dc-ess-modbus` to look at the missing slots again, a release, and a bump pull request in core.
-   - A wallbox configured after setup. The wallbox pull request handles it.
-4. Gold tier. Besides `dynamic-devices` and `stale-devices`, `docs-examples`, `docs-known-limitations`, `icon-translations` and `repair-issues` are still `todo`.
-
-Two smaller cleanups from the review of home-assistant/core#191296 are also open. `TODO.md` has the details:
-
-- `_grid_meter` in `sensor.py` doesn't check `is_installed`, but `_installed_meters` in `coordinator.py` does.
-- Polling all 8 inverter slots costs 3 Modbus requests per poll, against 1 for slot 0 alone.
+1. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` (one commit) and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Before that test, merge `dev` into the core branch. home-assistant/core#191296 rewrote `coordinator.py`, `sensor.py` and `entity.py` after the branch was cut, so expect conflicts there.
+2. Wallbox devices with sensors and switches. They come after remote control because both add to `switch.py`. The wallbox pull request also handles a wallbox configured after setup, the last case for `dynamic-devices`.
+3. Gold tier. Besides `dynamic-devices` and `stale-devices`, `docs-examples`, `docs-known-limitations`, `icon-translations` and `repair-issues` are still `todo`. home-assistant/home-assistant.io#51601 covers `docs-examples`.
 
 ## Rules for this work
 
@@ -55,6 +46,7 @@ Two smaller cleanups from the review of home-assistant/core#191296 are also open
 - Once a pull request is open, don't amend, squash or rebase its pushed commits. Merge `dev` or `next` instead.
 - Tests check behavior that catches regressions. They don't pin down a scope that the next feature is meant to extend.
 - Run `script/setup` in a fresh core worktree before committing. Run `uv run --no-sync python -m script.translations develop --integration e3dc` after changing `strings.json`. Plain `python3` lacks `orjson`.
+- A library release needs the `publish` job approved by hand in the `pypi` environment.
 
 ## Other branches
 
