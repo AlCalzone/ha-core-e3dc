@@ -24,18 +24,15 @@ Open:
 - home-assistant/core#196639, ready for review. It bumps `e3dc-ess-modbus` to 0.3.0, and the coordinator calls `async_find_inverters()` every 10 minutes. The rescan is part of the bump, because 0.3.0 alone would stop finding inverters connected after setup. Tested in a throwaway Home Assistant against the E3/DC One.
 - home-assistant/home-assistant.io#51627, a draft against `next`: the docs for that rescan.
 - home-assistant/home-assistant.io#51601, ready for review against `current`: the Energy dashboard example.
+- Stale device removal: home-assistant/core#196742, a draft. Users delete a power meter or additional inverter device by hand once the power station no longer reports it. Automatic removal would delete a sleeping inverter every night, because it reports no grid voltage, the same as a removed one. A deleted part comes back on the next poll if the power station reports it again. Not tested on hardware, because the E3/DC One has no extra meter or inverter that could go missing. Docs: home-assistant/home-assistant.io#51650, a draft against `next`. It sets `stale-devices` to `done`.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
-## Next: stale device removal
-
-Remove power meter and inverter devices that the power station no longer reports. It needs no writes to the power station, so it can be tested read-only.
-
-## After that
+## Next
 
 1. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` (one commit) and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Before that test, merge `dev` into the core branch. home-assistant/core#191296 rewrote `coordinator.py`, `sensor.py` and `entity.py` after the branch was cut, so expect conflicts there.
 2. Wallbox devices with sensors and switches. They come after remote control because both add to `switch.py`. The wallbox pull request also handles a wallbox configured after setup, the last case for `dynamic-devices`.
-3. Gold tier. Besides `dynamic-devices` and `stale-devices`, `docs-examples`, `docs-known-limitations`, `icon-translations` and `repair-issues` are still `todo`. home-assistant/home-assistant.io#51601 covers `docs-examples`.
+3. Gold tier. Besides `dynamic-devices`, `docs-examples`, `docs-known-limitations`, `icon-translations` and `repair-issues` are still `todo`. home-assistant/home-assistant.io#51601 covers `docs-examples`.
 
 ## Rules for this work
 
