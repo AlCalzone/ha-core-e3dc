@@ -20,19 +20,19 @@ Core declares the Silver tier, with `e3dc-ess-modbus==0.3.0`. Merged in core:
 - home-assistant/core#196750: icons.
 - home-assistant/core#196756: `docs-known-limitations`.
 
-Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652 and #51653. The brands move is merged as home-assistant/brands#11393.
+Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653 and #51926. The brands move is merged as home-assistant/brands#11393.
 
 Open:
 
 - home-assistant/core#196759, a draft: repair issues for `not_e3dc` and `serial_mismatch`, and `repair-issues` set to `done`. `dev` is merged in as 14ac82d7d53, so the conflict silamon asked about is gone. Their change request is still open. One Copilot thread about the description waits for a reply. The description itself is fixed.
-- home-assistant/core#198240, a draft: sets `docs-examples` to `done`, from `e3dc-docs-examples`. The rule needs automation examples. home-assistant/home-assistant.io#51926, a draft against `current`, adds two.
+- home-assistant/core#198240, a draft: sets `docs-examples` to `done`, from `e3dc-docs-examples`. The rule needs automation examples. home-assistant/home-assistant.io#51926 adds two and is merged.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
 1. Get home-assistant/core#196759 merged. It waits on silamon. Don't re-request reviews.
-2. Get home-assistant/home-assistant.io#51926 and home-assistant/core#198240 merged. They add the automation examples and set `docs-examples` to `done`, the last Gold rule after `repair-issues`.
+2. Get home-assistant/core#198240 merged. With home-assistant/home-assistant.io#51926, merged, it adds the automation examples and set `docs-examples` to `done`, the last Gold rule after `repair-issues`.
 3. Raise the declared tier to Gold, without changing any rule status.
 4. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
 5. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
