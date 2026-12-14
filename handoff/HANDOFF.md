@@ -25,7 +25,7 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 Open:
 
 - home-assistant/core#196759, a draft: repair issues for `not_e3dc` and `serial_mismatch`, and `repair-issues` set to `done`. `dev` is merged in as 14ac82d7d53, so the conflict silamon asked about is gone. Their change request is still open. One Copilot thread about the description waits for a reply. The description itself is fixed.
-- `e3dc-docs-examples` on the core fork sets `docs-examples` to `done`. No pull request yet.
+- home-assistant/core#198240, a draft: sets `docs-examples` to `done`, from `e3dc-docs-examples`.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
