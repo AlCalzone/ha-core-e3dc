@@ -20,18 +20,18 @@ Core declares the Silver tier, with `e3dc-ess-modbus==0.3.0`. Merged in core:
 - home-assistant/core#196750: icons.
 - home-assistant/core#196756: `docs-known-limitations`.
 
-Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51652 and #51653. The brands move is merged as home-assistant/brands#11393.
+Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652 and #51653. The brands move is merged as home-assistant/brands#11393.
 
 Open:
 
 - home-assistant/core#196759, a draft: repair issues for `not_e3dc` and `serial_mismatch`, and `repair-issues` set to `done`. `dev` is merged in as 14ac82d7d53, so the conflict silamon asked about is gone. Their change request is still open. One Copilot thread about the description waits for a reply. The description itself is fixed.
-- home-assistant/home-assistant.io#51650, ready for review: deleting stale power meter, inverter and wallbox devices. c0ffeeca7's suggestion is applied and their review is re-requested.
+- `e3dc-docs-examples` on the core fork sets `docs-examples` to `done`. No pull request yet.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
-1. Get home-assistant/core#196759 and home-assistant/home-assistant.io#51650 merged.
+1. Get home-assistant/core#196759 merged. It waits on silamon. Don't re-request reviews.
 2. Set `docs-examples` to `done` in core's `quality_scale.yaml`, in a pull request of its own. The docs example is merged, but core still says `todo`. It's the last Gold rule after `repair-issues`.
 3. Raise the declared tier to Gold, without changing any rule status.
 4. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
