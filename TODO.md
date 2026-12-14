@@ -107,7 +107,7 @@ Merged in core and docs:
 - [x] Manual removal of stale power meter, inverter and wallbox devices: home-assistant/core#196742. Automatic removal would delete a sleeping inverter every night, because it reports no grid voltage, the same as a removed one.
 - [x] Icons for 20 entities, `icon-translations` done: home-assistant/core#196750.
 - [x] `docs-known-limitations` done: home-assistant/core#196756. Docs: home-assistant/home-assistant.io#51653.
-- [x] Energy dashboard example in the docs: home-assistant/home-assistant.io#51601.
+- [x] Energy dashboard example in the docs: home-assistant/home-assistant.io#51601. It doesn't cover `docs-examples` on its own, see below.
 - [x] `dynamic-devices` done, with the rescan and the wallbox devices above.
 
 Still to do:
@@ -115,7 +115,7 @@ Still to do:
 - [ ] Get home-assistant/core#196759 merged. It raises repair issues for `not_e3dc` and `serial_mismatch` and sets `repair-issues` to `done`. `serial_mismatch` is fixable: its repair flow opens the reconfigure flow. On 2026-12-14, `dev` was merged into it as 14ac82d7d53 to fix the conflict with home-assistant/core#196755 in `coordinator.py`. `_translate_errors()` is now a coordinator method, because it creates the `not_e3dc` issue. 87 tests pass at 100 % coverage. Still a draft. silamon's change request for the conflict is still open. One Copilot thread, about the PR description, waits for a reply. The description is already fixed.
   - Setup can also fail with the modbus helper's `device_in_use` error, when another integration uses the same address with other settings. It raises no repair issue. The decision on 2026-12-14 was to leave it that way: the helper owns the error, and the entry's setup error shows it.
 - [x] Docs for deleting stale devices: home-assistant/home-assistant.io#51650, merged on 2026-12-14. It puts the steps under a **Deleting devices** heading and covers wallboxes.
-- [ ] Set `docs-examples` to `done` in core's `quality_scale.yaml`. home-assistant/home-assistant.io#51601 is merged, but core still says `todo`. This is a separate pull request with only that change. Committed as 9556e999fdd on `e3dc-docs-examples`. Draft pull request: home-assistant/core#198240.
+- [ ] Set `docs-examples` to `done`: home-assistant/core#198240, a draft from `e3dc-docs-examples`. The rule asks for automation examples or blueprints, so the Energy dashboard example alone doesn't meet it. Copilot pointed that out on 2026-12-14. Docs: home-assistant/home-assistant.io#51926, a draft against `current`, adds two automations: a notification on a power outage from the **Emergency power** sensor, and a device that runs on surplus solar power from **Grid power**. The Copilot thread on home-assistant/core#198240 still needs a reply.
 - [ ] Raise the declared tier to Gold, after the two pull requests above. Every Gold rule is then met. The tier change changes no rule status.
 - [ ] Remote control: setpoint holds, numbers and switches. Branches `e3dc-remote-control` on the core fork and `e3dc-remote-control-docs` on the docs fork, from 2026-11-08. No pull requests yet. Parked until there is time to test the writes on the real power station. The core branch predates home-assistant/core#191296, which rewrote `coordinator.py`, `sensor.py` and `entity.py`. Expect conflicts when merging `dev` into it.
 - [ ] Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits solar_mode (1), charging_aborted (2) and one_phase (12) are writable. Expect conflicts in `switch.py` with the parked remote control branch.
