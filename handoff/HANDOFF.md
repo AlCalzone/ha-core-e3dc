@@ -26,13 +26,13 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 
 Open:
 
-- None. Every Gold and Platinum rule is `done` or `exempt` on `dev`.
+- home-assistant/core#198538, a draft: raises the declared tier from Silver to Platinum. Every Gold and Platinum rule is `done` or `exempt` on `dev`.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
-1. Raise the declared tier in `manifest.json`, without changing any rule status.
+1. Get home-assistant/core#198538 merged. Then check that the docs page shows the new tier.
 2. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
 3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
 
