@@ -33,7 +33,7 @@ New features are written in the core fork first. This repository keeps the notes
 
 ## Next
 
-1. Get home-assistant/core#198554 merged. Check that the docs page shows Platinum, see the `ha_quality_scale` item in `TODO.md`.
+1. Get home-assistant/core#198554 merged. The docs page picks up Platinum by itself with the next metadata sync from core.
 2. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
 3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
 

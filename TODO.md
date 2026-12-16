@@ -121,4 +121,4 @@ Still to do:
 - [ ] Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits solar_mode (1), charging_aborted (2) and one_phase (12) are writable. Expect conflicts in `switch.py` with the parked remote control branch.
 - [ ] Check how the Easy Connect reports a connected car. It sets the Type 2 plug bit (5) without one. Fix the Type 2 plug sensor in a later pull request if needed.
 - [ ] Decide whether the docs sentence "It can't change its settings or control the battery" ends with "yet". The recommendation is to leave "yet" out.
-- [ ] Check whether `ha_quality_scale` in the docs front matter is set by hand. On `next` it still says `bronze`, but core declares Platinum since home-assistant/core#198538.
+- [x] The docs tier needs no PR. `plugins/integration_metadata.rb` sets `ha_quality_scale` from `source/_data/integrations/e3dc.json`, which the "Sync integration metadata with core dev" PRs copy from the core manifest. The `bronze` in the front matter on `current` is ignored. On 2026-12-16 the synced file said `silver` on both `next` and `current`. Platinum shows up after the next sync.
