@@ -21,18 +21,19 @@ Core declares the Silver tier, with `e3dc-ess-modbus==0.3.0`. Merged in core:
 - home-assistant/core#196756: `docs-known-limitations`.
 - home-assistant/core#198240: `docs-examples`.
 - home-assistant/core#198377: `repair-issues` exempt.
+- home-assistant/core#198538: declared tier raised from Silver to Platinum, merged on 2026-12-16.
 
 Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653 and #51926. The brands move is merged as home-assistant/brands#11393.
 
 Open:
 
-- home-assistant/core#198538, a draft: raises the declared tier from Silver to Platinum. Every Gold and Platinum rule is `done` or `exempt` on `dev`.
+- home-assistant/core#198554, ready for review: the config flow shows a `device_in_use` error when another integration holds the Modbus address with different settings. Discovery aborts with the same reason. It's the follow-up to AlCalzone's review of home-assistant/core#198521.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
-1. Get home-assistant/core#198538 merged. Then check that the docs page shows the new tier.
+1. Get home-assistant/core#198554 merged. Check that the docs page shows Platinum, see the `ha_quality_scale` item in `TODO.md`.
 2. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
 3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
 
