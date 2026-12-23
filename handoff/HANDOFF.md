@@ -27,7 +27,8 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 
 Open:
 
-- home-assistant/core#199601 and home-assistant/home-assistant.io#52207, both drafts: wallbox switches for charging, solar mode and single-phase charging.
+- home-assistant/core#199604: bumps `e3dc-ess-modbus` to 0.4.0.
+- home-assistant/home-assistant.io#52207, a draft: docs for the wallbox switches. Its core pull request home-assistant/core#199601 is closed until #199604 is merged, see `TODO.md`.
 
 home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
 
