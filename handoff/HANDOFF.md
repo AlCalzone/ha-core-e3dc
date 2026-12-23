@@ -27,13 +27,15 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 
 Open:
 
-- No open pull requests. home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16. The wallbox switches are written but not pushed, see `TODO.md`.
+- home-assistant/core#199601 and home-assistant/home-assistant.io#52207, both drafts: wallbox switches for charging, solar mode and single-phase charging.
+
+home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
-1. Open the core and docs pull requests for the wallbox switches, after the user has reviewed them.
+1. Get the wallbox switch pull requests merged. They're drafts until the user marks them ready.
 2. Correct the "only reads" sentence in the docs once `current` is merged into `next`. Expect conflicts in `switch.py` between the wallbox switches and the remote control branch.
 3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
 
