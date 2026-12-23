@@ -27,14 +27,14 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 
 Open:
 
-- home-assistant/core#198554, ready for review: the config flow shows a `device_in_use` error when another integration holds the Modbus address with different settings. Discovery aborts with the same reason. It's the follow-up to AlCalzone's review of home-assistant/core#198521.
+- No open pull requests. home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16. The wallbox switches are written but not pushed, see `TODO.md`.
 
 New features are written in the core fork first. This repository keeps the notes in `TODO.md` and doesn't follow the code anymore. The drafts in `handoff/pr-bodies/` are the bodies of the first follow-up pull requests. They show the template and the tone for the next ones.
 
 ## Next
 
-1. Get home-assistant/core#198554 merged. The docs page picks up Platinum by itself with the next metadata sync from core.
-2. Wallbox switches for solar mode, charging allowed and one-phase charging. The library bits 1, 2 and 12 are writable. Expect conflicts in `switch.py` with the remote control branch.
+1. Open the core and docs pull requests for the wallbox switches, after the user has reviewed them.
+2. Correct the "only reads" sentence in the docs once `current` is merged into `next`. Expect conflicts in `switch.py` between the wallbox switches and the remote control branch.
 3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
 
 ## Rules for this work
