@@ -1,10 +1,10 @@
 # Handoff: E3/DC in Home Assistant core
 
-Updated on 2026-12-14. The goal is the full integration in Home Assistant core, one feature per pull request. Nothing goes out as a HACS integration.
+Updated on 2026-12-23. The goal is the full integration in Home Assistant core, one feature per pull request. Nothing goes out as a HACS integration.
 
 ## Where things stand
 
-Core declares the Silver tier, with `e3dc-ess-modbus==0.3.0`. Merged in core:
+Core declares the Platinum tier, with `e3dc-ess-modbus==0.4.0`. Merged in core:
 
 - home-assistant/core#189806: config flow with zeroconf discovery, and the sensors.
 - home-assistant/core#190858: EMS status binary sensors.
@@ -22,14 +22,14 @@ Core declares the Silver tier, with `e3dc-ess-modbus==0.3.0`. Merged in core:
 - home-assistant/core#198240: `docs-examples`.
 - home-assistant/core#198377: `repair-issues` exempt.
 - home-assistant/core#198538: declared tier raised from Silver to Platinum, merged on 2026-12-16.
+- home-assistant/core#199604: bump to 0.4.0, which has the `WallboxControl` flags.
 
 Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653 and #51926. The brands move is merged as home-assistant/brands#11393.
 
 Open:
 
-- home-assistant/core#199604: bumps `e3dc-ess-modbus` to 0.4.0.
-
-Closed for now, to be reopened together once #199604 is merged: home-assistant/core#199601 (wallbox switches) and its docs, home-assistant/home-assistant.io#52207. See `TODO.md`.
+- home-assistant/core#199601: wallbox switches, a draft.
+- home-assistant/home-assistant.io#52207: their docs, ready for review.
 
 home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
 
