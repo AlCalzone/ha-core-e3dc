@@ -28,7 +28,7 @@ Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #502
 
 Open:
 
-- home-assistant/core#199601: wallbox switches, a draft.
+- home-assistant/core#199601: wallbox switches, ready for review.
 - home-assistant/home-assistant.io#52207: their docs, ready for review.
 
 home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
