@@ -36,8 +36,7 @@ New features are written in the core fork first. This repository keeps the notes
 ## Next
 
 1. Get the wallbox switch pull requests merged. They're drafts until the user marks them ready.
-2. Correct the "only reads" sentence in the docs once `current` is merged into `next`. Expect conflicts in `switch.py` between the wallbox switches and the remote control branch.
-3. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core` and `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, both from 2026-11-08. It's parked until the writes are tested on the real power station. Both branches predate home-assistant/core#191296, so expect conflicts when merging `dev`.
+2. Remote control: setpoint holds, numbers and switches. The work is on `e3dc-remote-control` on `AlCalzone/homeassistant-core`, with `dev` merged on 2026-12-30, and on `e3dc-remote-control-docs` on `AlCalzone/home-assistant.io`, still from 2026-11-08. Next are write tests on the real power station. Ask the user before each write. See `TODO.md` for the open question about the signs.
 
 ## Rules for this work
 
