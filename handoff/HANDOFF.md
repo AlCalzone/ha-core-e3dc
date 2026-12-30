@@ -25,11 +25,9 @@ Core declares the Platinum tier, with `e3dc-ess-modbus==0.4.0`. Merged in core:
 - home-assistant/core#199604: bump to 0.4.0, which has the `WallboxControl` flags.
 - home-assistant/core#199601: wallbox switches, merged on 2026-12-29.
 
-Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653, #51926 and #52207. The brands move is merged as home-assistant/brands#11393.
+Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653, #51926, #52207 and #52380. The brands move is merged as home-assistant/brands#11393.
 
-Open:
-
-- home-assistant/home-assistant.io#52380: wallbox energy in the Energy dashboard and the corrected limitation, a draft against `next`.
+No pull requests are open.
 
 home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
 
