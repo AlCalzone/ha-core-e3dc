@@ -1,6 +1,6 @@
 # Handoff: E3/DC in Home Assistant core
 
-Updated on 2026-12-29. The goal is the full integration in Home Assistant core, one feature per pull request. Nothing goes out as a HACS integration.
+Updated on 2026-12-30. The goal is the full integration in Home Assistant core, one feature per pull request. Nothing goes out as a HACS integration.
 
 ## Where things stand
 
@@ -27,7 +27,9 @@ Core declares the Platinum tier, with `e3dc-ess-modbus==0.4.0`. Merged in core:
 
 Merged in the docs: home-assistant/home-assistant.io#50091, #50272, #50274, #50275, #50276, #50340, #51601, #51627, #51650, #51652, #51653, #51926 and #52207. The brands move is merged as home-assistant/brands#11393.
 
-No pull requests are open.
+Open:
+
+- home-assistant/home-assistant.io#52380: wallbox energy in the Energy dashboard and the corrected limitation, a draft against `next`.
 
 home-assistant/core#198554 was closed, because home-assistant/core#198559 by TimoPtr did the same and was merged on 2026-12-16.
 
