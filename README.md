@@ -41,8 +41,6 @@ Then run the tests from the core checkout:
 .venv/bin/python -m pytest tests/components/e3dc
 ```
 
-CI does the same against core's `dev` branch on every push and once a week.
-
 ## Submission
 
 The first pull request, with the config flow and the power flow sensors, is home-assistant/core#189806. home-assistant/brands#11393 moves the brand images to `core_integrations`. TODO.md tracks what is left.

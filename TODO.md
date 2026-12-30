@@ -7,7 +7,7 @@ This repository holds the full integration. Core takes it in small pull requests
 - [x] Fix the tests against core `dev`. Core now rejects a boolean from `async_setup_entry` and `async_unload_entry` (home-assistant/core#187778), and its snapshots now show `device_id` and `config_subentry_id`.
 - [x] Add `timeout-minutes: 20` to the CI job. The run for `8988414` hung until GitHub cancelled it after 6 hours.
 - [x] Commit both.
-- [ ] Fix CI on `main`. Since 2026-11-06 it fails at installing core and the test dependencies.
+- [x] Remove the CI workflow, which failed since 2026-11-06. It tested the copy of the integration in this repository, and core has replaced that copy. Removed on 2026-12-30.
 - [x] Raise `homeassistant` in `hacs-e3dc/hacs.json` to `2026.11.0b0`. That is the first release with `async_unload_platforms_or_raise` (home-assistant/core#185989) and with `None` accepted from `async_setup_entry` (home-assistant/core#187778). 2026.10 treats `None` as a failed setup.
 - [x] Not needed any more, because home-assistant/core#189806 is merged: ask in the [#core channel](https://discord.com/channels/330944238910963714/1475552721515053268) whether `e3dc` belongs in core. The guide wants a custom integration with a user base first. `e3dc` goes straight to core, with no custom integration release.
 - [x] Test against a real power station.
